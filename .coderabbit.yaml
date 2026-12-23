@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: "chill"
+  review_status: false
+  high_level_summary_in_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: false
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "github-actions[bot]"
+    ignore_title_keywords:
+      - "Regenerate README file"
+  path_filters:
+    - "!composer.lock"
+  path_instructions:
+    - path: "**"
+      instructions: |
+        - CI's `tests-changed` job enforces test presence. Do not ask for Behat tests in repositories without a `features/` directory, on PRs labeled `no tests needed`, for docs/refactors/PHPCS/PHPStan fixes, or when PHPUnit already covers isolated internal logic.
+        - Focus on realistic WP-CLI usage and changes introduced by the PR; skip contrived edge cases and unrelated pre-existing code.
+  finishing_touches:
+    unit_tests:
+      enabled: false
+knowledge_base:
+  code_guidelines:
+    enabled: false
